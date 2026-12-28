@@ -25,8 +25,7 @@ const _: () = {
                     <f32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -64,8 +63,7 @@ const _: () = {
                     <u32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -82,24 +80,26 @@ impl NamedFieldsStruct2 {
 fn test_that_versions_are_different() {
     let version = <NamedFieldsStruct as StructVersion>::version();
     let version2 = <NamedFieldsStruct2 as StructVersion>::version();
-    match (&version, &version2) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version, &version2) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
 }
+extern crate test;
 #[rustc_main]
 #[coverage(off)]
 #[doc(hidden)]
-pub fn main() -> () {
-    extern crate test;
-    test::test_main_static(&[])
+pub fn main() -> test::ExitCode {
+    test::test_main_env_args(&[])
 }

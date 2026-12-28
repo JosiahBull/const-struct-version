@@ -29,8 +29,7 @@ const _: () = {
                         .as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -47,10 +46,10 @@ impl TreeNode {
 fn test_tree_node_works() {
     let version = <TreeNode as StructVersion>::version();
 }
+extern crate test;
 #[rustc_main]
 #[coverage(off)]
 #[doc(hidden)]
-pub fn main() -> () {
-    extern crate test;
-    test::test_main_static(&[])
+pub fn main() -> test::ExitCode {
+    test::test_main_env_args(&[])
 }

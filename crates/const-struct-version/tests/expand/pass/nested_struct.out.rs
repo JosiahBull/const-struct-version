@@ -32,8 +32,7 @@ const _: () = {
                         .as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -71,8 +70,7 @@ const _: () = {
                     <f32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -89,10 +87,10 @@ impl NestedStruct2 {
 fn test_nested_structs_work() {
     let version = <NestedStruct as StructVersion>::version();
 }
+extern crate test;
 #[rustc_main]
 #[coverage(off)]
 #[doc(hidden)]
-pub fn main() -> () {
-    extern crate test;
-    test::test_main_static(&[])
+pub fn main() -> test::ExitCode {
+    test::test_main_env_args(&[])
 }

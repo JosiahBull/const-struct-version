@@ -19,8 +19,7 @@ const _: () = {
             hasher.update("B");
             hasher.update("=2");
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -50,8 +49,7 @@ const _: () = {
             hasher.update("A");
             hasher.update("B");
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -83,8 +81,7 @@ const _: () = {
             hasher.update("B");
             hasher.update("=1");
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -102,50 +99,56 @@ fn test_enum_discriminats_changes_hash() {
     let version = <EnumDiscriminants as StructVersion>::version();
     let version2 = <EnumDiscriminants2 as StructVersion>::version();
     let version3 = <EnumDiscriminants3 as StructVersion>::version();
-    match (&version, &version2) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version, &version2) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
-    match (&version, &version3) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version, &version3) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
-    match (&version2, &version3) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version2, &version3) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
 }
+extern crate test;
 #[rustc_main]
 #[coverage(off)]
 #[doc(hidden)]
-pub fn main() -> () {
-    extern crate test;
-    test::test_main_static(&[])
+pub fn main() -> test::ExitCode {
+    test::test_main_env_args(&[])
 }
