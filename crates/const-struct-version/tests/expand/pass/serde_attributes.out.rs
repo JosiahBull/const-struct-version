@@ -36,8 +36,7 @@ const _: () = {
                     <u32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -65,7 +64,7 @@ const _: () = {
     impl<'de> _serde::Deserialize<'de> for User {
         fn deserialize<__D>(
             __deserializer: __D,
-        ) -> _serde::__private::Result<Self, __D::Error>
+        ) -> _serde::__private230::Result<Self, __D::Error>
         where
             __D: _serde::Deserializer<'de>,
         {
@@ -83,9 +82,9 @@ const _: () = {
                 type Value = __Field;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
                         __formatter,
                         "field identifier",
                     )
@@ -93,40 +92,40 @@ const _: () = {
                 fn visit_u64<__E>(
                     self,
                     __value: u64,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        0u64 => _serde::__private::Ok(__Field::__field0),
-                        1u64 => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        0u64 => _serde::__private230::Ok(__Field::__field0),
+                        1u64 => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_str<__E>(
                     self,
                     __value: &str,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        "userId" => _serde::__private::Ok(__Field::__field0),
-                        "loginCount" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        "userId" => _serde::__private230::Ok(__Field::__field0),
+                        "loginCount" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_bytes<__E>(
                     self,
                     __value: &[u8],
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        b"userId" => _serde::__private::Ok(__Field::__field0),
-                        b"loginCount" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        b"userId" => _serde::__private230::Ok(__Field::__field0),
+                        b"loginCount" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
             }
@@ -135,7 +134,7 @@ const _: () = {
                 #[inline]
                 fn deserialize<__D>(
                     __deserializer: __D,
-                ) -> _serde::__private::Result<Self, __D::Error>
+                ) -> _serde::__private230::Result<Self, __D::Error>
                 where
                     __D: _serde::Deserializer<'de>,
                 {
@@ -147,32 +146,35 @@ const _: () = {
             }
             #[doc(hidden)]
             struct __Visitor<'de> {
-                marker: _serde::__private::PhantomData<User>,
-                lifetime: _serde::__private::PhantomData<&'de ()>,
+                marker: _serde::__private230::PhantomData<User>,
+                lifetime: _serde::__private230::PhantomData<&'de ()>,
             }
             #[automatically_derived]
             impl<'de> _serde::de::Visitor<'de> for __Visitor<'de> {
                 type Value = User;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(__formatter, "struct User")
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
+                        __formatter,
+                        "struct User",
+                    )
                 }
                 #[inline]
                 fn visit_seq<__A>(
                     self,
                     mut __seq: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::SeqAccess<'de>,
                 {
                     let __field0 = match _serde::de::SeqAccess::next_element::<
                         String,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     0usize,
                                     &"struct User with 2 elements",
@@ -183,9 +185,9 @@ const _: () = {
                     let __field1 = match _serde::de::SeqAccess::next_element::<
                         u32,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     1usize,
                                     &"struct User with 2 elements",
@@ -193,7 +195,7 @@ const _: () = {
                             );
                         }
                     };
-                    _serde::__private::Ok(User {
+                    _serde::__private230::Ok(User {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -202,35 +204,35 @@ const _: () = {
                 fn visit_map<__A>(
                     self,
                     mut __map: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::MapAccess<'de>,
                 {
-                    let mut __field0: _serde::__private::Option<String> = _serde::__private::None;
-                    let mut __field1: _serde::__private::Option<u32> = _serde::__private::None;
-                    while let _serde::__private::Some(__key) = _serde::de::MapAccess::next_key::<
+                    let mut __field0: _serde::__private230::Option<String> = _serde::__private230::None;
+                    let mut __field1: _serde::__private230::Option<u32> = _serde::__private230::None;
+                    while let _serde::__private230::Some(__key) = _serde::de::MapAccess::next_key::<
                         __Field,
                     >(&mut __map)? {
                         match __key {
                             __Field::__field0 => {
-                                if _serde::__private::Option::is_some(&__field0) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field0) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field("userId"),
                                     );
                                 }
-                                __field0 = _serde::__private::Some(
+                                __field0 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<String>(&mut __map)?,
                                 );
                             }
                             __Field::__field1 => {
-                                if _serde::__private::Option::is_some(&__field1) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field1) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field(
                                             "loginCount",
                                         ),
                                     );
                                 }
-                                __field1 = _serde::__private::Some(
+                                __field1 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<u32>(&mut __map)?,
                                 );
                             }
@@ -242,18 +244,18 @@ const _: () = {
                         }
                     }
                     let __field0 = match __field0 {
-                        _serde::__private::Some(__field0) => __field0,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("userId")?
+                        _serde::__private230::Some(__field0) => __field0,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("userId")?
                         }
                     };
                     let __field1 = match __field1 {
-                        _serde::__private::Some(__field1) => __field1,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("loginCount")?
+                        _serde::__private230::Some(__field1) => __field1,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("loginCount")?
                         }
                     };
-                    _serde::__private::Ok(User {
+                    _serde::__private230::Ok(User {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -266,8 +268,8 @@ const _: () = {
                 "User",
                 FIELDS,
                 __Visitor {
-                    marker: _serde::__private::PhantomData::<User>,
-                    lifetime: _serde::__private::PhantomData,
+                    marker: _serde::__private230::PhantomData::<User>,
+                    lifetime: _serde::__private230::PhantomData,
                 },
             )
         }
@@ -303,8 +305,7 @@ const _: () = {
                     <u32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -332,7 +333,7 @@ const _: () = {
     impl<'de> _serde::Deserialize<'de> for User2 {
         fn deserialize<__D>(
             __deserializer: __D,
-        ) -> _serde::__private::Result<Self, __D::Error>
+        ) -> _serde::__private230::Result<Self, __D::Error>
         where
             __D: _serde::Deserializer<'de>,
         {
@@ -350,9 +351,9 @@ const _: () = {
                 type Value = __Field;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
                         __formatter,
                         "field identifier",
                     )
@@ -360,40 +361,40 @@ const _: () = {
                 fn visit_u64<__E>(
                     self,
                     __value: u64,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        0u64 => _serde::__private::Ok(__Field::__field0),
-                        1u64 => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        0u64 => _serde::__private230::Ok(__Field::__field0),
+                        1u64 => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_str<__E>(
                     self,
                     __value: &str,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        "userId" => _serde::__private::Ok(__Field::__field0),
-                        "login_count" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        "userId" => _serde::__private230::Ok(__Field::__field0),
+                        "login_count" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_bytes<__E>(
                     self,
                     __value: &[u8],
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        b"userId" => _serde::__private::Ok(__Field::__field0),
-                        b"login_count" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        b"userId" => _serde::__private230::Ok(__Field::__field0),
+                        b"login_count" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
             }
@@ -402,7 +403,7 @@ const _: () = {
                 #[inline]
                 fn deserialize<__D>(
                     __deserializer: __D,
-                ) -> _serde::__private::Result<Self, __D::Error>
+                ) -> _serde::__private230::Result<Self, __D::Error>
                 where
                     __D: _serde::Deserializer<'de>,
                 {
@@ -414,32 +415,35 @@ const _: () = {
             }
             #[doc(hidden)]
             struct __Visitor<'de> {
-                marker: _serde::__private::PhantomData<User2>,
-                lifetime: _serde::__private::PhantomData<&'de ()>,
+                marker: _serde::__private230::PhantomData<User2>,
+                lifetime: _serde::__private230::PhantomData<&'de ()>,
             }
             #[automatically_derived]
             impl<'de> _serde::de::Visitor<'de> for __Visitor<'de> {
                 type Value = User2;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(__formatter, "struct User2")
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
+                        __formatter,
+                        "struct User2",
+                    )
                 }
                 #[inline]
                 fn visit_seq<__A>(
                     self,
                     mut __seq: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::SeqAccess<'de>,
                 {
                     let __field0 = match _serde::de::SeqAccess::next_element::<
                         String,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     0usize,
                                     &"struct User2 with 2 elements",
@@ -450,9 +454,9 @@ const _: () = {
                     let __field1 = match _serde::de::SeqAccess::next_element::<
                         u32,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     1usize,
                                     &"struct User2 with 2 elements",
@@ -460,7 +464,7 @@ const _: () = {
                             );
                         }
                     };
-                    _serde::__private::Ok(User2 {
+                    _serde::__private230::Ok(User2 {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -469,35 +473,35 @@ const _: () = {
                 fn visit_map<__A>(
                     self,
                     mut __map: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::MapAccess<'de>,
                 {
-                    let mut __field0: _serde::__private::Option<String> = _serde::__private::None;
-                    let mut __field1: _serde::__private::Option<u32> = _serde::__private::None;
-                    while let _serde::__private::Some(__key) = _serde::de::MapAccess::next_key::<
+                    let mut __field0: _serde::__private230::Option<String> = _serde::__private230::None;
+                    let mut __field1: _serde::__private230::Option<u32> = _serde::__private230::None;
+                    while let _serde::__private230::Some(__key) = _serde::de::MapAccess::next_key::<
                         __Field,
                     >(&mut __map)? {
                         match __key {
                             __Field::__field0 => {
-                                if _serde::__private::Option::is_some(&__field0) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field0) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field("userId"),
                                     );
                                 }
-                                __field0 = _serde::__private::Some(
+                                __field0 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<String>(&mut __map)?,
                                 );
                             }
                             __Field::__field1 => {
-                                if _serde::__private::Option::is_some(&__field1) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field1) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field(
                                             "login_count",
                                         ),
                                     );
                                 }
-                                __field1 = _serde::__private::Some(
+                                __field1 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<u32>(&mut __map)?,
                                 );
                             }
@@ -509,18 +513,18 @@ const _: () = {
                         }
                     }
                     let __field0 = match __field0 {
-                        _serde::__private::Some(__field0) => __field0,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("userId")?
+                        _serde::__private230::Some(__field0) => __field0,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("userId")?
                         }
                     };
                     let __field1 = match __field1 {
-                        _serde::__private::Some(__field1) => __field1,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("login_count")?
+                        _serde::__private230::Some(__field1) => __field1,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("login_count")?
                         }
                     };
-                    _serde::__private::Ok(User2 {
+                    _serde::__private230::Ok(User2 {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -533,8 +537,8 @@ const _: () = {
                 "User2",
                 FIELDS,
                 __Visitor {
-                    marker: _serde::__private::PhantomData::<User2>,
-                    lifetime: _serde::__private::PhantomData,
+                    marker: _serde::__private230::PhantomData::<User2>,
+                    lifetime: _serde::__private230::PhantomData,
                 },
             )
         }
@@ -570,8 +574,7 @@ const _: () = {
                     <u32 as _const_struct_version::StructVersion>::version().as_bytes(),
                 );
             ::alloc::__export::must_use({
-                let res = ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()));
-                res
+                ::alloc::fmt::format(format_args!("{0:x}", hasher.finalize()))
             })
         }
     }
@@ -599,7 +602,7 @@ const _: () = {
     impl<'de> _serde::Deserialize<'de> for User3 {
         fn deserialize<__D>(
             __deserializer: __D,
-        ) -> _serde::__private::Result<Self, __D::Error>
+        ) -> _serde::__private230::Result<Self, __D::Error>
         where
             __D: _serde::Deserializer<'de>,
         {
@@ -617,9 +620,9 @@ const _: () = {
                 type Value = __Field;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
                         __formatter,
                         "field identifier",
                     )
@@ -627,40 +630,40 @@ const _: () = {
                 fn visit_u64<__E>(
                     self,
                     __value: u64,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        0u64 => _serde::__private::Ok(__Field::__field0),
-                        1u64 => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        0u64 => _serde::__private230::Ok(__Field::__field0),
+                        1u64 => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_str<__E>(
                     self,
                     __value: &str,
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        "id" => _serde::__private::Ok(__Field::__field0),
-                        "loginCount" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        "id" => _serde::__private230::Ok(__Field::__field0),
+                        "loginCount" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
                 fn visit_bytes<__E>(
                     self,
                     __value: &[u8],
-                ) -> _serde::__private::Result<Self::Value, __E>
+                ) -> _serde::__private230::Result<Self::Value, __E>
                 where
                     __E: _serde::de::Error,
                 {
                     match __value {
-                        b"id" => _serde::__private::Ok(__Field::__field0),
-                        b"loginCount" => _serde::__private::Ok(__Field::__field1),
-                        _ => _serde::__private::Ok(__Field::__ignore),
+                        b"id" => _serde::__private230::Ok(__Field::__field0),
+                        b"loginCount" => _serde::__private230::Ok(__Field::__field1),
+                        _ => _serde::__private230::Ok(__Field::__ignore),
                     }
                 }
             }
@@ -669,7 +672,7 @@ const _: () = {
                 #[inline]
                 fn deserialize<__D>(
                     __deserializer: __D,
-                ) -> _serde::__private::Result<Self, __D::Error>
+                ) -> _serde::__private230::Result<Self, __D::Error>
                 where
                     __D: _serde::Deserializer<'de>,
                 {
@@ -681,32 +684,35 @@ const _: () = {
             }
             #[doc(hidden)]
             struct __Visitor<'de> {
-                marker: _serde::__private::PhantomData<User3>,
-                lifetime: _serde::__private::PhantomData<&'de ()>,
+                marker: _serde::__private230::PhantomData<User3>,
+                lifetime: _serde::__private230::PhantomData<&'de ()>,
             }
             #[automatically_derived]
             impl<'de> _serde::de::Visitor<'de> for __Visitor<'de> {
                 type Value = User3;
                 fn expecting(
                     &self,
-                    __formatter: &mut _serde::__private::Formatter,
-                ) -> _serde::__private::fmt::Result {
-                    _serde::__private::Formatter::write_str(__formatter, "struct User3")
+                    __formatter: &mut _serde::__private230::Formatter,
+                ) -> _serde::__private230::fmt::Result {
+                    _serde::__private230::Formatter::write_str(
+                        __formatter,
+                        "struct User3",
+                    )
                 }
                 #[inline]
                 fn visit_seq<__A>(
                     self,
                     mut __seq: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::SeqAccess<'de>,
                 {
                     let __field0 = match _serde::de::SeqAccess::next_element::<
                         String,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     0usize,
                                     &"struct User3 with 2 elements",
@@ -717,9 +723,9 @@ const _: () = {
                     let __field1 = match _serde::de::SeqAccess::next_element::<
                         u32,
                     >(&mut __seq)? {
-                        _serde::__private::Some(__value) => __value,
-                        _serde::__private::None => {
-                            return _serde::__private::Err(
+                        _serde::__private230::Some(__value) => __value,
+                        _serde::__private230::None => {
+                            return _serde::__private230::Err(
                                 _serde::de::Error::invalid_length(
                                     1usize,
                                     &"struct User3 with 2 elements",
@@ -727,7 +733,7 @@ const _: () = {
                             );
                         }
                     };
-                    _serde::__private::Ok(User3 {
+                    _serde::__private230::Ok(User3 {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -736,35 +742,35 @@ const _: () = {
                 fn visit_map<__A>(
                     self,
                     mut __map: __A,
-                ) -> _serde::__private::Result<Self::Value, __A::Error>
+                ) -> _serde::__private230::Result<Self::Value, __A::Error>
                 where
                     __A: _serde::de::MapAccess<'de>,
                 {
-                    let mut __field0: _serde::__private::Option<String> = _serde::__private::None;
-                    let mut __field1: _serde::__private::Option<u32> = _serde::__private::None;
-                    while let _serde::__private::Some(__key) = _serde::de::MapAccess::next_key::<
+                    let mut __field0: _serde::__private230::Option<String> = _serde::__private230::None;
+                    let mut __field1: _serde::__private230::Option<u32> = _serde::__private230::None;
+                    while let _serde::__private230::Some(__key) = _serde::de::MapAccess::next_key::<
                         __Field,
                     >(&mut __map)? {
                         match __key {
                             __Field::__field0 => {
-                                if _serde::__private::Option::is_some(&__field0) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field0) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field("id"),
                                     );
                                 }
-                                __field0 = _serde::__private::Some(
+                                __field0 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<String>(&mut __map)?,
                                 );
                             }
                             __Field::__field1 => {
-                                if _serde::__private::Option::is_some(&__field1) {
-                                    return _serde::__private::Err(
+                                if _serde::__private230::Option::is_some(&__field1) {
+                                    return _serde::__private230::Err(
                                         <__A::Error as _serde::de::Error>::duplicate_field(
                                             "loginCount",
                                         ),
                                     );
                                 }
-                                __field1 = _serde::__private::Some(
+                                __field1 = _serde::__private230::Some(
                                     _serde::de::MapAccess::next_value::<u32>(&mut __map)?,
                                 );
                             }
@@ -776,18 +782,18 @@ const _: () = {
                         }
                     }
                     let __field0 = match __field0 {
-                        _serde::__private::Some(__field0) => __field0,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("id")?
+                        _serde::__private230::Some(__field0) => __field0,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("id")?
                         }
                     };
                     let __field1 = match __field1 {
-                        _serde::__private::Some(__field1) => __field1,
-                        _serde::__private::None => {
-                            _serde::__private::de::missing_field("loginCount")?
+                        _serde::__private230::Some(__field1) => __field1,
+                        _serde::__private230::None => {
+                            _serde::__private230::de::missing_field("loginCount")?
                         }
                     };
-                    _serde::__private::Ok(User3 {
+                    _serde::__private230::Ok(User3 {
                         id: __field0,
                         login_count: __field1,
                     })
@@ -800,62 +806,67 @@ const _: () = {
                 "User3",
                 FIELDS,
                 __Visitor {
-                    marker: _serde::__private::PhantomData::<User3>,
-                    lifetime: _serde::__private::PhantomData,
+                    marker: _serde::__private230::PhantomData::<User3>,
+                    lifetime: _serde::__private230::PhantomData,
                 },
             )
         }
     }
 };
-#[allow(dead_code)]
 fn main() {
     let version = <User as StructVersion>::version();
     let version2 = <User2 as StructVersion>::version();
     let version3 = <User3 as StructVersion>::version();
-    match (&version, &version2) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version, &version2) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
-    match (&version, &version3) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version, &version3) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
-    match (&version2, &version3) {
-        (left_val, right_val) => {
-            if *left_val == *right_val {
-                let kind = ::core::panicking::AssertKind::Ne;
-                ::core::panicking::assert_failed(
-                    kind,
-                    &*left_val,
-                    &*right_val,
-                    ::core::option::Option::None,
-                );
+    {
+        match (&version2, &version3) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(
+                        kind,
+                        &*left_val,
+                        &*right_val,
+                        ::core::option::Option::None,
+                    );
+                }
             }
         }
     };
 }
+extern crate test;
 #[rustc_main]
 #[coverage(off)]
 #[doc(hidden)]
-pub fn main() -> () {
-    extern crate test;
-    test::test_main_static(&[])
+pub fn main() -> test::ExitCode {
+    test::test_main_env_args(&[])
 }
